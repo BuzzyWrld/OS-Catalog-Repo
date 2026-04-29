@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  /* Off Scr!pt Design Tokens */
+  --color-void: #000000;
+  --color-chalk: #f5f5f0;
+  --color-bone: #e8e4dc;
+  --color-rust: #c0392b;
+  --color-rust-dim: #8b2a1f;
+  --color-zinc-deep: #09090b;
+  --color-zinc-mid: #18181b;
+  --color-zinc-surface: #27272a;
+  --color-zinc-muted: #52525b;
+
+  --ease-brutal: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: #000;
+  --color-foreground: #f5f5f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-chalk);
+  font-family: 'Space Grotesk', 'Arial Black', Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Glass Shatter ─────────────────────────────────── */
+.shatter-piece {
+  position: absolute;
+  inset: 0;
+  background: white;
+  pointer-events: none;
+}
+
+.shatter-piece-1 { clip-path: polygon(0% 0%, 45% 0%, 38% 55%, 0% 62%); }
+.shatter-piece-2 { clip-path: polygon(45% 0%, 100% 0%, 100% 40%, 60% 45%, 38% 55%); }
+.shatter-piece-3 { clip-path: polygon(0% 62%, 38% 55%, 52% 100%, 0% 100%); }
+.shatter-piece-4 { clip-path: polygon(60% 45%, 100% 40%, 100% 100%, 52% 100%, 38% 55%); }
+.shatter-piece-5 { clip-path: polygon(38% 55%, 60% 45%, 52% 100%); }
+
+.shatter-active .shatter-piece-1 { animation: shatter-1 0.55s var(--ease-brutal) forwards; }
+.shatter-active .shatter-piece-2 { animation: shatter-2 0.55s var(--ease-brutal) forwards; }
+.shatter-active .shatter-piece-3 { animation: shatter-3 0.55s var(--ease-brutal) forwards; }
+.shatter-active .shatter-piece-4 { animation: shatter-4 0.55s var(--ease-brutal) forwards; }
+.shatter-active .shatter-piece-5 { animation: shatter-5 0.45s var(--ease-brutal) forwards; }
+
+@keyframes shatter-1 {
+  to { transform: translate(-120px, -80px) rotate(-25deg); opacity: 0; }
+}
+@keyframes shatter-2 {
+  to { transform: translate(140px, -100px) rotate(18deg); opacity: 0; }
+}
+@keyframes shatter-3 {
+  to { transform: translate(-100px, 120px) rotate(-20deg); opacity: 0; }
+}
+@keyframes shatter-4 {
+  to { transform: translate(120px, 100px) rotate(22deg); opacity: 0; }
+}
+@keyframes shatter-5 {
+  to { transform: translate(0px, 150px) rotate(5deg) scale(0.3); opacity: 0; }
+}
+
+/* ── Marquee ──────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+/* ── Glitch ───────────────────────────────────────── */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  50%       { clip-path: inset(0 0 85% 0); transform: translate(3px, 0); }
+}
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(80% 0 0 0); transform: translate(3px, 0); }
+  50%       { clip-path: inset(72% 0 0 0); transform: translate(-3px, 0); }
+}
+.glitch { position: relative; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  will-change: clip-path, transform;
+}
+.glitch::before { color: #ff0033; animation: glitch-1 2.8s infinite linear; }
+.glitch::after  { color: #00b4ff; animation: glitch-2 2.8s infinite linear; animation-delay: 0.12s; }
+
+/* ── Noise overlay ────────────────────────────────── */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+/* ── Product card ─────────────────────────────────── */
+.product-card { position: relative; overflow: hidden; cursor: pointer; }
+.product-card img { transition: transform 0.55s var(--ease-snap); }
+.product-card:hover img { transform: scale(1.04); }
