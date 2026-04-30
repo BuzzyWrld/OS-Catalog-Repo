@@ -7,39 +7,32 @@ import ShopShowcase from '@/components/ShopShowcase';
 import DiscordMoat from '@/components/DiscordMoat';
 import BeehiivFooter from '@/components/BeehiivFooter';
 
-// SSR-disabled: both use browser APIs (scroll, DOM)
-const PreLoader = dynamic(() => import('@/components/PreLoader'), { ssr: false });
-const RainyBackground = dynamic(() => import('@/components/RainyBackground'), { ssr: false });
+// SSR disabled — both components rely on browser APIs
+const CinematicPreLoader = dynamic(() => import('@/components/CinematicPreLoader'), { ssr: false });
+const RainyBackground   = dynamic(() => import('@/components/RainyBackground'),    { ssr: false });
 
 export default function Home() {
   const [ready, setReady] = useState(false);
 
   return (
     <>
-      {/* Preloader — gates content until complete */}
-      <PreLoader onComplete={() => setReady(true)} />
+      {/* Cinematic gate — blocks page until preloader completes */}
+      <CinematicPreLoader onComplete={() => setReady(true)} />
 
-      {/* Fixed atmospheric background — always mounted, hidden until ready */}
+      {/* Fixed ambient background — WTC aerial video + rain overlay */}
       {ready && <RainyBackground />}
 
-      {/* 4-step funnel on center axis */}
+      {/*
+       * 4-step funnel on the center axis:
+       * Shop → Scarcity ticker → Discord → Beehiiv
+       */}
       <main
-        className="relative z-10 min-h-screen flex flex-col items-center"
-        style={{
-          opacity: ready ? 1 : 0,
-          transition: 'opacity 0.7s ease',
-        }}
+        className="relative z-10 min-h-screen flex flex-col items-center w-full"
+        style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.7s ease' }}
       >
-        {/* Step 1 — Shop (Drop 001) */}
         <ShopShowcase />
-
-        {/* Step 2 — Scarcity ticker between shop and village */}
         <ScarcityTicker />
-
-        {/* Step 3 — Discord Moat */}
         <DiscordMoat />
-
-        {/* Step 4 — Beehiiv Footer */}
         <BeehiivFooter />
       </main>
     </>

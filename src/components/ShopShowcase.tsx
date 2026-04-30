@@ -5,45 +5,46 @@ import { motion, useInView } from 'framer-motion';
 
 const ACCENT = '#A89070';
 
-const PRODUCTS = [
+/**
+ * Art-First Gallery — NO PRICES displayed.
+ * Prices surface only at checkout to maintain mystique.
+ */
+const PIECES = [
   {
     id: 'quarterzip',
     name: 'Office Rebel',
     type: 'Quarterzip',
-    price: '$65',
-    image: '/images/products/quarterzip.png',
+    image: '/images/flicks/shoot_01.jpeg',
     tag: 'STRUCTURED',
-    desc: 'Built for the ones who showed up in the suit and then burned it. Half zipper, full identity.',
+    desc: 'You showed up in the suit. You played the game. Then you realized the game was rigged and walked out anyway. Built for the builder who wore the uniform and burned it.',
   },
   {
     id: 'hoodie',
-    name: 'Sunfaded',
-    type: 'Hoodie',
-    price: '$60',
-    image: '/images/products/hoodie.png',
+    name: 'The Burnout',
+    type: 'Sunfaded Hoodie',
+    image: '/images/flicks/shoot_06.jpeg',
     tag: 'SIGNATURE',
-    desc: 'You wore this the night you watched the sun disappear behind the towers and decided the grind was the only god left. Every wash takes a little more. So do you. That\'s the point.',
+    desc: "You wore this the night you watched the sun go down behind the towers and decided the grind was the only god left. Every wash fades it a little more. So do you. That's the point.",
     featured: true,
   },
   {
     id: 'polo',
-    name: 'Skull Icon',
-    type: 'Polo',
-    price: '$45',
-    image: '/images/products/polo.png',
+    name: 'The Hazard',
+    type: 'Striped Polo',
+    image: '/images/flicks/shoot_11.jpeg',
     tag: 'WARNING',
-    desc: 'Nostalgia is a weapon. This is the reminder: the version of you that played it safe is already dead. Wear the skull. Move different.',
+    desc: "Caution tape for the ones who kept moving after the collapse. Nostalgia is a weapon. This is the reminder: the version of you that played it safe is already dead.",
   },
 ];
 
 const containerVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.15, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: 'easeOut' as const } },
+  hidden: { opacity: 0, y: 48 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' as const } },
 };
 
 export default function ShopShowcase() {
@@ -51,28 +52,25 @@ export default function ShopShowcase() {
   const inView = useInView(ref, { once: true, margin: '-8%' });
 
   return (
-    <section
-      ref={ref}
-      id="shop"
-      className="relative z-10 min-h-screen py-28 px-5 flex flex-col items-center"
-    >
-      {/* Section label */}
+    <section ref={ref} id="shop" className="relative z-10 py-28 px-5 flex flex-col items-center w-full">
+
+      {/* Section header — centered */}
       <motion.div
-        className="text-center mb-20"
-        initial={{ opacity: 0, y: 24 }}
+        className="text-center mb-20 w-full"
+        initial={{ opacity: 0, y: 28 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.75 }}
       >
         <span
           className="block text-xs uppercase tracking-[0.45em] mb-5"
-          style={{ color: 'rgba(168,144,112,0.6)', fontFamily: "'Space Mono', monospace" }}
+          style={{ color: 'rgba(168,144,112,0.55)', fontFamily: "'Space Mono', monospace" }}
         >
           — Drop 001
         </span>
         <h2
           className="font-black tracking-tighter leading-none"
           style={{
-            fontSize: 'clamp(3.5rem, 9vw, 9rem)',
+            fontSize: 'clamp(3.5rem, 10vw, 10rem)',
             fontFamily: "'Space Grotesk', sans-serif",
             color: '#f0ece4',
           }}
@@ -80,114 +78,106 @@ export default function ShopShowcase() {
           The Collection.
         </h2>
         <p
-          className="mt-4 max-w-sm mx-auto text-sm leading-relaxed"
-          style={{ color: 'rgba(240,236,228,0.45)' }}
+          className="mt-5 max-w-sm mx-auto text-sm leading-relaxed"
+          style={{ color: 'rgba(240,236,228,0.4)' }}
         >
-          Accessible armor for the underdog builder.
+          We do not sell commodities. We sell art and resilience.
         </p>
       </motion.div>
 
-      {/* Product grid */}
+      {/* Product gallery — art first, no prices */}
       <motion.div
-        className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+        className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10"
         variants={containerVariants}
         initial="hidden"
         animate={inView ? 'show' : 'hidden'}
       >
-        {PRODUCTS.map((product) => (
-          <motion.div
-            key={product.id}
-            className="group relative flex flex-col"
+        {PIECES.map((piece) => (
+          <motion.article
+            key={piece.id}
+            className="group flex flex-col items-center"
             variants={cardVariants}
           >
-            {/* Image block */}
+            {/* Image — gallery frame */}
             <div
-              className="relative overflow-hidden"
+              className="relative w-full overflow-hidden"
               style={{
                 aspectRatio: '3/4',
-                background: 'rgba(20,16,12,0.6)',
-                border: product.featured
-                  ? `1px solid ${ACCENT}40`
-                  : '1px solid rgba(255,255,255,0.06)',
+                background: 'rgba(12,9,6,0.7)',
+                border: piece.featured
+                  ? `1px solid rgba(168,144,112,0.35)`
+                  : '1px solid rgba(255,255,255,0.07)',
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={product.image}
-                alt={`${product.name} ${product.type}`}
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                src={piece.image}
+                alt={`${piece.name} — ${piece.type}`}
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />
 
               {/* Tag */}
               <span
-                className="absolute top-3 left-3 z-10 text-[9px] tracking-[0.35em] uppercase px-2 py-1 border"
+                className="absolute top-3 left-3 z-10 text-[9px] tracking-[0.38em] uppercase px-2 py-1"
                 style={{
                   color: ACCENT,
-                  borderColor: `${ACCENT}50`,
-                  background: 'rgba(0,0,0,0.55)',
+                  border: `1px solid rgba(168,144,112,0.4)`,
+                  background: 'rgba(0,0,0,0.6)',
                   fontFamily: "'Space Mono', monospace",
                 }}
               >
-                {product.tag}
+                {piece.tag}
               </span>
 
               {/* Featured glow */}
-              {product.featured && (
+              {piece.featured && (
                 <div
                   className="absolute inset-0 pointer-events-none"
-                  style={{
-                    boxShadow: `inset 0 0 40px rgba(168,144,112,0.12)`,
-                  }}
+                  style={{ boxShadow: 'inset 0 0 50px rgba(168,144,112,0.1)' }}
                 />
               )}
             </div>
 
-            {/* Product info */}
-            <div className="mt-5 text-center flex flex-col items-center gap-3">
+            {/* Art-first info — name + description only, NO price */}
+            <div className="mt-5 text-center flex flex-col items-center gap-3 w-full">
               <div>
                 <p
-                  className="font-black text-lg tracking-tight leading-tight"
+                  className="font-black text-xl tracking-tight leading-tight"
                   style={{ color: '#f0ece4', fontFamily: "'Space Grotesk', sans-serif" }}
                 >
-                  {product.name}
+                  {piece.name}
                 </p>
                 <p
-                  className="text-xs uppercase tracking-widest mt-0.5"
-                  style={{ color: 'rgba(240,236,228,0.35)' }}
+                  className="text-xs uppercase tracking-widest mt-1"
+                  style={{ color: 'rgba(240,236,228,0.3)' }}
                 >
-                  {product.type}
+                  {piece.type}
                 </p>
               </div>
 
               <p
-                className="text-xs leading-relaxed max-w-[240px]"
-                style={{ color: 'rgba(240,236,228,0.5)' }}
+                className="text-xs leading-relaxed max-w-[260px]"
+                style={{ color: 'rgba(240,236,228,0.45)' }}
               >
-                {product.desc}
+                {piece.desc}
               </p>
 
-              <div className="flex items-center gap-4 mt-1">
-                <span
-                  className="font-black text-xl"
-                  style={{ color: ACCENT, fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {product.price}
-                </span>
-                <motion.button
-                  className="text-xs uppercase tracking-widest px-5 py-2 border transition-all duration-250"
-                  style={{
-                    color: '#f0ece4',
-                    borderColor: 'rgba(240,236,228,0.2)',
-                    fontFamily: "'Space Mono', monospace",
-                  }}
-                  whileHover={{ borderColor: ACCENT, color: ACCENT }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Add to Cart
-                </motion.button>
-              </div>
+              {/* CTA — no price shown */}
+              <motion.button
+                className="mt-2 px-7 py-2.5 text-xs uppercase tracking-widest border transition-all duration-300"
+                style={{
+                  color: ACCENT,
+                  borderColor: 'rgba(168,144,112,0.3)',
+                  fontFamily: "'Space Mono', monospace",
+                  background: 'rgba(168,144,112,0.06)',
+                }}
+                whileHover={{ borderColor: ACCENT, background: 'rgba(168,144,112,0.12)' }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Claim It →
+              </motion.button>
             </div>
-          </motion.div>
+          </motion.article>
         ))}
       </motion.div>
     </section>
