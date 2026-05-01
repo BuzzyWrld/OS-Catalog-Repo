@@ -8,12 +8,18 @@ const PRICE_MAP: Record<string, string> = {
   polo:       process.env.STRIPE_PRICE_POLO       ?? '',
 };
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2026-04-22.dahlia',
-});
+// Lazy-init: instantiate inside handler so build-time static analysis
+// doesn't crash when STRIPE_SECRET_KEY isn't present in the build env.
+function getStripe(): Stripe {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('STRIPE_SECRET_KEY not configured');
+  }
+  return new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: '2026-04-22.dahlia',
+  });
+}
 
 export async function POST(req: NextRequest) {
-  // Validate env at request time (dev-friendly error)
   if (!process.env.STRIPE_SECRET_KEY) {
     return NextResponse.json(
       { error: 'STRIPE_SECRET_KEY not configured' },
@@ -43,6 +49,7 @@ export async function POST(req: NextRequest) {
   const origin = req.headers.get('origin') ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
   try {
+    const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: priceId, quantity: 1 }],

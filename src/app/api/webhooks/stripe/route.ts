@@ -16,9 +16,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2026-04-22.dahlia',
-});
+function getStripe(): Stripe {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('STRIPE_SECRET_KEY not configured');
+  }
+  return new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: '2026-04-22.dahlia',
+  });
+}
 
 // Tapstitch SKU map — mirrors products.ts server-side
 const TAPSTITCH_SKU: Record<string, string> = {
@@ -35,6 +40,7 @@ export async function POST(req: NextRequest) {
 
   let event: Stripe.Event;
   const rawBody = await req.text();
+  const stripe = getStripe();
 
   try {
     event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET);
