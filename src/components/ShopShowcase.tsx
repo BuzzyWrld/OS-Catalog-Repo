@@ -162,20 +162,23 @@ export default function ShopShowcase() {
                 {piece.desc}
               </p>
 
-              {/* CTA — no price shown */}
-              <motion.button
-                className="mt-2 px-7 py-2.5 text-xs uppercase tracking-widest border transition-all duration-300"
+              {/* CTA — routes to swipeable catalog, no price shown here */}
+              <motion.a
+                href={`/catalog`}
+                className="mt-2 px-7 py-2.5 text-xs uppercase tracking-widest border transition-all duration-300 text-center"
                 style={{
                   color: ACCENT,
                   borderColor: 'rgba(168,144,112,0.3)',
                   fontFamily: "'Space Mono', monospace",
                   background: 'rgba(168,144,112,0.06)',
+                  display: 'inline-block',
+                  textDecoration: 'none',
                 }}
                 whileHover={{ borderColor: ACCENT, background: 'rgba(168,144,112,0.12)' }}
                 whileTap={{ scale: 0.95 }}
               >
                 Claim It →
-              </motion.button>
+              </motion.a>
             </div>
           </motion.article>
         ))}
