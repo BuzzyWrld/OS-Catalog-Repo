@@ -3,9 +3,11 @@ import Stripe from 'stripe';
 
 // ── Product catalog (server-side, includes Stripe price IDs) ──────────────────
 const PRICE_MAP: Record<string, string> = {
-  quarterzip: process.env.STRIPE_PRICE_QUARTERZIP ?? '',
-  hoodie:     process.env.STRIPE_PRICE_HOODIE     ?? '',
-  polo:       process.env.STRIPE_PRICE_POLO       ?? '',
+  'best-buds':       process.env.STRIPE_PRICE_BESTBUDS      ?? '',
+  'lost-diver':      process.env.STRIPE_PRICE_LOSTDIVER     ?? '',
+  'solar-flare':     process.env.STRIPE_PRICE_SOLARFLARE    ?? '',
+  'great-eagle':     process.env.STRIPE_PRICE_GREATEAGLE    ?? '',
+  'office-rebel-qz': process.env.STRIPE_PRICE_OFFICEREBELQZ ?? '',
 };
 
 // Lazy-init: instantiate inside handler so build-time static analysis
